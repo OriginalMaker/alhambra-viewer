@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alhambra — 3D Model</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:       #1a1410;
+      --parchment: #f7f0e3;
+      --gold:      #b8892a;
+      --gold-pale: #e8c97a;
+      --terracotta:#8b3a2a;
+      --tile:      #2a5c6e;
+      --tile-light:#3d8fa6;
+      --mist:      #e2ddd4;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--ink);
+      color: var(--parchment);
+      font-family: 'EB Garamond', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: relative;
+      text-align: center;
+      padding: 3.5rem 2rem 2.5rem;
+      background: linear-gradient(180deg, #0e0c08 0%, var(--ink) 100%);
+      overflow: hidden;
+    }
+
+    /* Geometric arch silhouette behind heading */
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 340px;
+      height: 260px;
+      background: radial-gradient(ellipse at 50% 120%, rgba(184,137,42,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.1rem;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      color: var(--parchment);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 span {
+      color: var(--gold-pale);
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--mist);
+      opacity: 0.8;
+      margin-top: 0.6rem;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 0.8rem 2rem;
+      background: var(--ink);
+    }
+    .divider-line {
+      flex: 1;
+      max-width: 200px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    /* Eight-pointed star (SVG inline) as the Moorish ornament */
+    .divider-star {
+      width: 22px;
+      height: 22px;
+      fill: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ── VIEWER ── */
+    .viewer-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem 0;
+    }
+
+    /* Decorative corner tiles */
+    .viewer-frame {
+      position: relative;
+      border: 1px solid rgba(184,137,42,0.35);
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(184,137,42,0.12),
+        0 8px 60px rgba(0,0,0,0.7),
+        inset 0 0 80px rgba(0,0,0,0.3);
+    }
+
+    .viewer-frame::before,
+    .viewer-frame::after {
+      content: '';
+      position: absolute;
+      z-index: 2;
+      pointer-events: none;
+      width: 40px; height: 40px;
+      border-color: var(--gold);
+      border-style: solid;
+      opacity: 0.6;
+    }
+    .viewer-frame::before {
+      top: 10px; left: 10px;
+      border-width: 1px 0 0 1px;
+    }
+    .viewer-frame::after {
+      bottom: 10px; right: 10px;
+      border-width: 0 1px 1px 0;
+    }
+
+    .sketchfab-embed-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 */
+      height: 0;
+    }
+
+    .sketchfab-embed-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* ── INFO STRIP ── */
+    .info-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .info-item {
+      flex: 1 1 160px;
+      text-align: center;
+      padding: 1.2rem 1rem;
+      border-top: 1px solid rgba(184,137,42,0.2);
+      border-right: 1px solid rgba(184,137,42,0.12);
+    }
+    .info-item:last-child { border-right: none; }
+
+    .info-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .info-value {
+      font-size: 1.05rem;
+      color: var(--mist);
+    }
+
+    /* ── DESCRIPTION ── */
+    .description {
+      max-width: 700px;
+      margin: 2.5rem auto 0;
+      padding: 0 2rem;
+      text-align: center;
+    }
+    .description p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--mist);
+      opacity: 0.85;
+    }
+    .description p + p { margin-top: 1rem; }
+
+    /* ── CONTROLS HINT ── */
+    .controls {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      max-width: 700px;
+      margin: 2.5rem auto 0;
+      padding: 1.5rem 2rem;
+      border-top: 1px solid rgba(184,137,42,0.15);
+      border-bottom: 1px solid rgba(184,137,42,0.15);
+    }
+    .control-hint {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      color: var(--mist);
+      opacity: 0.7;
+    }
+    .control-key {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      padding: 0.2rem 0.5rem;
+      border: 1px solid rgba(184,137,42,0.4);
+      border-radius: 3px;
+      color: var(--gold-pale);
+      background: rgba(184,137,42,0.07);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+      font-size: 0.8rem;
+      color: var(--mist);
+      opacity: 0.4;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+      opacity: 0.8;
+    }
+    footer a:hover { opacity: 1; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .info-item { flex: 1 1 48%; border-right: none; }
+      header { padding: 2.5rem 1.2rem 2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p class="eyebrow">Granada, España &mdash; Patrimonio de la Humanidad</p>
+    <h1>La <span>Alhambra</span></h1>
+    <p class="subtitle">Photogrammetric 3D reconstruction &middot; 480,000 polygons</p>
+  </header>
+
+  <!-- Moorish eight-pointed star divider -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <svg class="divider-star" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="50,2 61,38 97,38 69,59 79,96 50,75 21,96 31,59 3,38 39,38" fill="none" stroke="currentColor" stroke-width="4"/>
+      <polygon points="50,14 58,41 85,41 64,57 72,84 50,68 28,84 36,57 15,41 42,41" fill="currentColor" opacity="0.5"/>
+    </svg>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- 3D VIEWER -->
+  <div class="viewer-wrap">
+    <div class="viewer-frame">
+      <div class="sketchfab-embed-wrapper">
+        <iframe
+          title="Alhambra (High 480.000 polígonos)"
+          allow="autoplay; fullscreen; xr-spatial-tracking"
+          allowfullscreen
+          src="https://sketchfab.com/models/643356dab57e4d3882b3b946d84f4c3f/embed?autostart=1&ui_theme=dark&ui_infos=0&ui_watermark_link=0&ui_stop=0&preload=1&camera=0">
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO STRIP -->
+  <div class="info-strip">
+    <div class="info-item">
+      <span class="info-label">Triangles</span>
+      <span class="info-value">486,100</span>
+    </div>
+    <div class="info-item">
+      <span class="info-label">Vertices</span>
+      <span class="info-value">248,800</span>
+    </div>
+    <div class="info-item">
+      <span class="info-label">Location</span>
+      <span class="info-value">Granada, Spain</span>
+    </div>
+    <div class="info-item">
+      <span class="info-label">Technique</span>
+      <span class="info-value">Photogrammetry</span>
+    </div>
+    <div class="info-item">
+      <span class="info-label">License</span>
+      <span class="info-value">CC Attribution</span>
+    </div>
+  </div>
+
+  <!-- DESCRIPTION -->
+  <div class="description">
+    <p>
+      The Alhambra is a palace and fortress complex situated on a hilltop in Granada, Andalusia,
+      one of the finest surviving examples of Moorish architecture in the world.
+      Constructed in the 13th and 14th centuries, it's intricate tilework,
+      carved structure and geometric look represent the rise of Nasrid artistry.
+    </p>
+    <p>
+      This model was captured using <em>Agisoft Metashape</em> photogrammetry software
+      by <strong>pablosanco</strong> and is freely available under the Creative Commons
+      Attribution license.
+    </p>
+  </div>
+
+  <!-- CONTROLS HINT -->
+  <div class="controls">
+    <div class="control-hint">
+      <span class="control-key">Drag</span> Orbit around the model
+    </div>
+    <div class="control-hint">
+      <span class="control-key">Scroll</span> Zoom in &amp; out
+    </div>
+    <div class="control-hint">
+      <span class="control-key">Right‑drag</span> Pan
+    </div>
+    <div class="control-hint">
+      <span class="control-key">⛶</span> Fullscreen mode
+    </div>
+  </div>
+
+  <footer>
+    3D model by <a href="https://sketchfab.com/pablosanco" target="_blank" rel="noopener">pablosanco</a>
+    on <a href="https://sketchfab.com/3d-models/alhambra-high-480000-poligonos-643356dab57e4d3882b3b946d84f4c3f" target="_blank" rel="noopener">Sketchfab</a>.
+    Licensed under <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
+  </footer>
+
+</body>
+</html>
+>
+
+</body>
+</html>
